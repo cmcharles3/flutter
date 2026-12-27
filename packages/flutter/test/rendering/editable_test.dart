@@ -97,7 +97,7 @@ void main() {
             offset: ViewportOffset.zero(),
             textSelectionDelegate: _FakeEditableTextState(),
             selection: const TextSelection(baseOffset: 0, extentOffset: 0),
-            clipBehavior: clip!,
+            clipBehavior: clip,
           );
         case null:
           editable = RenderEditable(
@@ -949,7 +949,7 @@ void main() {
 
       final Rect composingRect = editable.getRectForComposingRange(
         const TextRange(start: 0, end: 20 + 2),
-      )!;
+      );
 
       // Since the range covers an entire line, the Rect should also be almost
       // as wide as the entire paragraph (give or take 1 character).
@@ -1523,7 +1523,7 @@ void main() {
 
       final Rect composingRect = editable.getRectForComposingRange(
         const TextRange(start: 4, end: 5),
-      )!;
+      );
       expect(composingRect, const Rect.fromLTRB(40.0, 0.0, 54.0, 14.0));
     });
 
@@ -1568,7 +1568,7 @@ void main() {
 
       final Rect composingRect = editable.getRectForComposingRange(
         const TextRange(start: 4, end: 7),
-      )!;
+      );
       expect(composingRect, const Rect.fromLTRB(40.0, 0.0, 82.0, 14.0));
     });
 
@@ -1614,7 +1614,7 @@ void main() {
       editable.hasFocus = true;
       pumpFrame();
 
-      Rect composingRect = editable.getRectForComposingRange(const TextRange(start: 4, end: 6))!;
+      Rect composingRect = editable.getRectForComposingRange(const TextRange(start: 4, end: 6));
       expect(composingRect, const Rect.fromLTRB(40.0, 0.0, 68.0, 14.0));
       composingRect = editable.getRectForComposingRange(const TextRange(start: 6, end: 7))!;
       expect(composingRect, const Rect.fromLTRB(0.0, 14.0, 14.0, 28.0));
@@ -1665,7 +1665,7 @@ void main() {
       editable.hasFocus = true;
       pumpFrame();
 
-      Rect composingRect = editable.getRectForComposingRange(const TextRange(start: 4, end: 6))!;
+      Rect composingRect = editable.getRectForComposingRange(const TextRange(start: 4, end: 6));
       expect(composingRect, const Rect.fromLTRB(40.0, 0.0, 68.0, 14.0));
       composingRect = editable.getRectForComposingRange(const TextRange(start: 6, end: 7))!;
       expect(composingRect, const Rect.fromLTRB(0.0, 14.0, 14.0, 28.0));
@@ -1770,7 +1770,7 @@ void main() {
 
       final Rect composingRect = editable.getRectForComposingRange(
         const TextRange(start: 4, end: 5),
-      )!;
+      );
       expect(composingRect, const Rect.fromLTRB(40.0, -100.0, 54.0, -86.0));
     });
 

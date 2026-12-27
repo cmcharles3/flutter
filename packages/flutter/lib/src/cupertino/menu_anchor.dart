@@ -963,7 +963,7 @@ class _MenuOverlayState extends State<_MenuOverlay>
       _attachmentPoint = widget.anchorRect.topLeft + widget.anchorPosition!;
       transformOrigin = _attachmentPoint;
     } else {
-      final ui.Offset offset = _kAttachmentOffset * dy;
+      const ui.Offset offset = _kAttachmentOffset * dy;
       _attachmentPoint = Alignment(dx, dy).withinRect(widget.anchorRect) + offset;
       transformOrigin = Alignment(0, dy).withinRect(widget.anchorRect) + offset;
     }
@@ -2780,7 +2780,7 @@ class _SwipeRegionState extends State<_SwipeRegion> {
     double minimumSquaredDistance = double.maxFinite;
     for (final _RenderSwipeSurface surface in _surfaces) {
       final double squaredDistance = _computeSquaredDistanceToRect(
-        _position!,
+        _position,
         surface.computeRect(),
       );
 

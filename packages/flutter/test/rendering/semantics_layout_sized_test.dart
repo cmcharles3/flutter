@@ -258,7 +258,7 @@ class RenderTestTransformParent extends RenderBox with RenderObjectWithChildMixi
   void paint(PaintingContext context, Offset offset) {
     if (child != null) {
       if (transform != null) {
-        context.pushTransform(needsCompositing, offset, transform!, (
+        context.pushTransform(needsCompositing, offset, transform, (
           PaintingContext context,
           Offset offset,
         ) {

@@ -1804,7 +1804,6 @@ void main() {
             filled: false,
             labelText: labelText,
             focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.zero,
               borderSide: BorderSide(width: borderWidth, color: Colors.red),
             ),
           ),
@@ -4935,7 +4934,7 @@ void main() {
                         labelText: labelText,
                         alignLabelWithHint: alignLabelWithHint,
                         hintText: hintText,
-                        border: const OutlineInputBorder(borderRadius: BorderRadius.zero),
+                        border: const OutlineInputBorder(),
                       ),
                     ),
                   ),
@@ -10117,7 +10116,7 @@ void main() {
 
     testWidgets('border', (WidgetTester tester) async {
       const borderRadius = BorderRadius.all(Radius.circular(6.0));
-      const InputBorder border = OutlineInputBorder(borderRadius: borderRadius);
+      const InputBorder border = OutlineInputBorder();
       await tester.pumpWidget(
         buildInputDecorator(
           localInputDecorationTheme: const InputDecorationThemeData(border: border),
@@ -11283,7 +11282,7 @@ void main() {
                       labelText: 'label',
                       alignLabelWithHint: alignLabelWithHint,
                       hintText: 'hint',
-                      border: const OutlineInputBorder(borderRadius: BorderRadius.zero),
+                      border: const OutlineInputBorder(),
                     ),
                   ),
                 ),
@@ -14648,7 +14647,7 @@ void main() {
         hoverColor.withAlpha(0),
         hoverColor,
         _getHoverAnimation(tester).value,
-      )!;
+      );
       expect(getContainerColor(tester), isSameColorAs(Color.alphaBlend(midHoverColor, fillColor)));
 
       await pumpDecorator(hovering: false, enabled: false);
@@ -15126,7 +15125,6 @@ void main() {
             filled: false,
             labelText: labelText,
             focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.zero,
               borderSide: BorderSide(width: borderWidth, color: Colors.red),
             ),
           ),

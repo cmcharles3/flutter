@@ -396,6 +396,4 @@ class _TestRenderSliver extends RenderSliver {
   @override
   void paint(PaintingContext context, Offset offset) {}
 
-  @override
-  Rect getMaxPaintRect() => super.getMaxPaintRect();
 }

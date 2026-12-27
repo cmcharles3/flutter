@@ -457,7 +457,7 @@ class _MaterialBannerState extends State<MaterialBanner> {
       materialBannerTransition = materialBanner;
     } else {
       materialBannerTransition = AnimatedBuilder(
-        animation: _heightAnimation!,
+        animation: _heightAnimation,
         builder: (BuildContext context, Widget? child) {
           return Align(
             alignment: AlignmentDirectional.bottomStart,

@@ -1706,7 +1706,7 @@ void main() {
             itemCount: 1000,
             itemBuilder: (BuildContext context, int index) {
               builtItems.add(index);
-              return Container(
+              return ColoredBox(
                 color: Colors.blue[index % 9 * 100],
                 child: Center(child: Text('Item $index')),
               );
@@ -1866,7 +1866,7 @@ void main() {
               itemCount: 1000,
               itemBuilder: (BuildContext context, int index) {
                 builtItems.add(index);
-                return Container(
+                return ColoredBox(
                   color: Colors.blue[index % 9 * 100],
                   child: Center(child: Text('Item $index')),
                 );

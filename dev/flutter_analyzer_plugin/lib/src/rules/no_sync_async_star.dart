@@ -101,7 +101,7 @@ class _Visitor extends SimpleAstVisitor<void> {
         node is AnnotatedNode ? node.firstTokenAfterCommentAndMetadata : node.beginToken;
 
     for (
-      Token? token = firstToken;
+      var token = firstToken;
       token != null && token.offset <= body.beginToken.offset;
       token = token.next
     ) {

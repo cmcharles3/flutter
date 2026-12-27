@@ -299,9 +299,9 @@ class _TabStyle extends AnimatedWidget {
 
     return WidgetStateColor.resolveWith((Set<WidgetState> states) {
       if (states.contains(WidgetState.selected)) {
-        return Color.lerp(selectedColor, unselectedColor, animation.value)!;
+        return Color.lerp(selectedColor, unselectedColor, animation.value);
       }
-      return Color.lerp(unselectedColor, selectedColor, animation.value)!;
+      return Color.lerp(unselectedColor, selectedColor, animation.value);
     });
   }
 
@@ -360,7 +360,7 @@ class _TabLabelBarRenderer extends RenderFlex {
     required super.mainAxisSize,
     required super.mainAxisAlignment,
     required super.crossAxisAlignment,
-    required TextDirection super.textDirection,
+    required super.textDirection,
     required super.verticalDirection,
     required this.onPerformLayout,
   });
@@ -389,7 +389,7 @@ class _TabLabelBarRenderer extends RenderFlex {
       case TextDirection.ltr:
         xOffsets.add(size.width);
     }
-    onPerformLayout(xOffsets, textDirection!, size.width);
+    onPerformLayout(xOffsets, textDirection, size.width);
   }
 }
 
@@ -414,7 +414,7 @@ class _TabLabelBar extends Flex {
       mainAxisAlignment: mainAxisAlignment,
       mainAxisSize: mainAxisSize,
       crossAxisAlignment: crossAxisAlignment,
-      textDirection: getEffectiveTextDirection(context)!,
+      textDirection: getEffectiveTextDirection(context),
       verticalDirection: verticalDirection,
       onPerformLayout: onPerformLayout,
     );
@@ -649,8 +649,8 @@ class _IndicatorPainter extends CustomPainter {
     );
     if (showDivider && dividerHeight! > 0) {
       final dividerPaint = Paint()
-        ..color = dividerColor!
-        ..strokeWidth = dividerHeight!;
+        ..color = dividerColor
+        ..strokeWidth = dividerHeight;
       final dividerP1 = Offset(0, size.height - (dividerPaint.strokeWidth / 2));
       final dividerP2 = Offset(size.width, size.height - (dividerPaint.strokeWidth / 2));
       canvas.drawLine(dividerP1, dividerP2, dividerPaint);
@@ -698,7 +698,7 @@ class _IndicatorPainter extends CustomPainter {
         : controller.previousIndex;
     final Rect toRect = indicatorRect(size, to);
     final Rect fromRect = indicatorRect(size, from);
-    final Rect rect = Rect.lerp(fromRect, toRect, (value - from).abs())!;
+    final Rect rect = Rect.lerp(fromRect, toRect, (value - from).abs());
 
     // If the tab animation is completed, there is no need to stretch the indicator
     // This only works for the tab change animation via tab index, not when
@@ -2716,7 +2716,7 @@ class _TabPageSelectorState extends State<TabPageSelector> {
     }
     return TabPageSelectorIndicator(
       backgroundColor: background,
-      borderColor: selectedColorTween.end!,
+      borderColor: selectedColorTween.end,
       size: widget.indicatorSize,
       borderStyle: widget.borderStyle ?? BorderStyle.solid,
     );
@@ -2730,7 +2730,7 @@ class _TabPageSelectorState extends State<TabPageSelector> {
     final previousColorTween = ColorTween(begin: fixSelectedColor, end: fixColor);
     final MaterialLocalizations localizations = MaterialLocalizations.of(context);
     return AnimatedBuilder(
-      animation: _animation!,
+      animation: _animation,
       builder: (BuildContext context, Widget? child) {
         return Semantics(
           label: localizations.tabLabel(

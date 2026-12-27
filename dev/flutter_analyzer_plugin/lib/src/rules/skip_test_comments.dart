@@ -59,7 +59,7 @@ class _Visitor extends SimpleAstVisitor<void> {
   }
 
   bool _hasInlineIgnore(NamedArgument argument, Pattern ignoreDirectivePattern) {
-    final RuleContextUnit compilationUnit = context.currentUnit!;
+    final RuleContextUnit compilationUnit = context.currentUnit;
     final LineInfo lineInfo = compilationUnit.unit.lineInfo;
     final int startLine = lineInfo.getLocation(argument.offset).lineNumber;
     final int endLine = lineInfo.getLocation(argument.end).lineNumber;

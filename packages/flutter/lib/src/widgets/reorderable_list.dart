@@ -1356,7 +1356,7 @@ class _ReorderableItemState extends State<_ReorderableItem> {
             _startOffset,
             previousTarget,
             currentAnimValue,
-          )!;
+          );
           _startOffset = currentPosition;
           _offsetAnimation!.forward(from: 0.0);
         }
@@ -1520,7 +1520,7 @@ class _DragInfo extends Drag {
     child = item.widget.child;
     capturedThemes = item.widget.capturedThemes;
     dragOffset = itemRenderBox.globalToLocal(initialPosition);
-    itemSize = item.context.size!;
+    itemSize = item.context.size;
     _rawDragPosition = initialPosition;
     if (listState.widget.dragBoundaryProvider != null) {
       boundary = listState.widget.dragBoundaryProvider!.call(listState.context);

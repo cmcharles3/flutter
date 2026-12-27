@@ -94,7 +94,7 @@ Future<void> verifyPoppedHeroCurve({
   // Jump 25% into the transition.
   await tester.pump(duration ~/ 4);
   Size heroSize = tester.getSize(find.byKey(container1));
-  Size expectedSize = tween.transform(0.25)!;
+  Size expectedSize = tween.transform(0.25);
   expect(
     heroSize,
     within<Size>(distance: epsilon, from: expectedSize),
@@ -1962,7 +1962,7 @@ Future<void> main() async {
 
     await tester.pump(duration * 0.25);
     Rect actualHeroRect = tester.getRect(find.byKey(secondKey));
-    Rect predictedHeroRect = pushRectTween.lerp(curve.transform(0.25))!;
+    Rect predictedHeroRect = pushRectTween.lerp(curve.transform(0.25));
     expect(actualHeroRect, within<Rect>(distance: epsilon, from: predictedHeroRect));
 
     await tester.pump(duration * 0.25);

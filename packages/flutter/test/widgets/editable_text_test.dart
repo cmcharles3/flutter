@@ -17118,7 +17118,7 @@ void main() {
                           MagnifierController controller,
                           ValueNotifier<MagnifierInfo>? notifier,
                         ) {
-                          return TextMagnifier(key: magnifierKey, magnifierInfo: notifier!);
+                          return TextMagnifier(key: magnifierKey, magnifierInfo: notifier);
                         },
                   ),
                 ),

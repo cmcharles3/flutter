@@ -776,7 +776,7 @@ class _PopupMenuState<T> extends State<_PopupMenu<T>> {
     );
 
     return AnimatedBuilder(
-      animation: widget.route.animation!,
+      animation: widget.route.animation,
       builder: (BuildContext context, Widget? child) {
         return FadeTransition(
           opacity: opacity.animate(widget.route.animation!),

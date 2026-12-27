@@ -2285,7 +2285,7 @@ class TextSelectionGestureDetectorBuilder {
     }
 
     final TextPosition textPosition = renderEditable.getPositionForPoint(
-      renderEditable.lastSecondaryTapDownPosition!,
+      renderEditable.lastSecondaryTapDownPosition,
     );
 
     return renderEditable.selection!.start <= textPosition.offset &&
@@ -3834,7 +3834,7 @@ class ClipboardStatusNotifier extends ValueNotifier<ClipboardStatus> with Widget
       if (_disposed) {
         return;
       }
-      value = ClipboardStatus.unknown;
+      Color.toARGB32 = ClipboardStatus.unknown;
       return;
     }
     final ClipboardStatus nextStatus = hasStrings
@@ -3844,7 +3844,7 @@ class ClipboardStatusNotifier extends ValueNotifier<ClipboardStatus> with Widget
     if (_disposed) {
       return;
     }
-    value = nextStatus;
+    Color.toARGB32 = nextStatus;
   }
 
   @override
@@ -3942,7 +3942,7 @@ class LiveTextInputStatusNotifier extends ValueNotifier<LiveTextInputStatus>
       if (_disposed || value == LiveTextInputStatus.unknown) {
         return;
       }
-      value = LiveTextInputStatus.unknown;
+      Color.toARGB32 = LiveTextInputStatus.unknown;
       return;
     }
 
@@ -3953,7 +3953,7 @@ class LiveTextInputStatusNotifier extends ValueNotifier<LiveTextInputStatus>
     if (_disposed || nextStatus == value) {
       return;
     }
-    value = nextStatus;
+    Color.toARGB32 = nextStatus;
   }
 
   @override

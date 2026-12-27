@@ -224,7 +224,7 @@ void main() {
     expect(layers.length, 2);
     // The first transform is from the render view.
     final layer = layers[1] as TransformLayer;
-    final Matrix4 transform = layer.transform!;
+    final Matrix4 transform = layer.transform;
     expect(transform.getTranslation(), equals(Vector3(100.0, 75.0, 0.0)));
   });
 
@@ -240,7 +240,7 @@ void main() {
     expect(layers.length, 2);
     // The first transform is from the render view.
     final layer = layers[1] as TransformLayer;
-    final Matrix4 transform = layer.transform!;
+    final Matrix4 transform = layer.transform;
     expect(transform.storage, <dynamic>[
       moreOrLessEquals(0.0),
       1.0,
@@ -297,7 +297,7 @@ void main() {
     expect(layers.length, 2);
     // The first transform is from the render view.
     final layer = layers[1] as TransformLayer;
-    final Matrix4 transform = layer.transform!;
+    final Matrix4 transform = layer.transform;
     expect(transform.storage, <dynamic>[
       // These are column-major, not row-major.
       2.0, 0.0, 0.0, 0.0,

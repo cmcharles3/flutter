@@ -283,7 +283,7 @@ class _BackdropState extends State<Backdrop> with SingleTickerProviderStateMixin
         PositionedTransition(
           rect: frontRelativeRect,
           child: AnimatedBuilder(
-            animation: _controller!,
+            animation: _controller,
             builder: (BuildContext context, Widget? child) {
               return PhysicalShape(
                 elevation: 12.0,

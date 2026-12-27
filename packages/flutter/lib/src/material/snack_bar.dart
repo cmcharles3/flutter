@@ -857,7 +857,7 @@ class _SnackBarState extends State<SnackBar> {
       snackBarTransition = FadeTransition(
         opacity: _fadeInM3Animation!,
         child: ValueListenableBuilder<double>(
-          valueListenable: _heightM3Animation!,
+          valueListenable: _heightM3Animation,
           builder: (BuildContext context, double value, Widget? child) {
             return Align(alignment: Alignment.bottomLeft, heightFactor: value, child: child);
           },
@@ -866,7 +866,7 @@ class _SnackBarState extends State<SnackBar> {
       );
     } else {
       snackBarTransition = ValueListenableBuilder<double>(
-        valueListenable: _heightAnimation!,
+        valueListenable: _heightAnimation,
         builder: (BuildContext context, double value, Widget? child) {
           return Align(alignment: AlignmentDirectional.topStart, heightFactor: value, child: child);
         },

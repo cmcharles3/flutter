@@ -3175,7 +3175,7 @@ class _MenuAcceleratorLabelState extends State<MenuAcceleratorLabel> {
       final String acceleratorCharacter = _displayLabel[_acceleratorIndex].toLowerCase();
       _shortcutRegistryEntry = _shortcutRegistry?.addAll(<ShortcutActivator, Intent>{
         CharacterActivator(acceleratorCharacter, alt: true): VoidCallbackIntent(
-          _binding!.onInvoke!,
+          _binding!.onInvoke,
         ),
       });
     }
@@ -3733,7 +3733,7 @@ class _MenuPanelState extends State<_MenuPanel> {
       // An AnimatedBuilder is used instead of SizeTransition because Material
       // already introduces its own ClipRRect for the shape.
       menuPanel = AnimatedBuilder(
-        animation: widget.heightAnimation!,
+        animation: widget.heightAnimation,
         builder: _buildAnimatedHeight,
         child: menuPanel,
       );

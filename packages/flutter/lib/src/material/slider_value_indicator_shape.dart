@@ -223,7 +223,7 @@ class RoundSliderOverlayShape extends SliderComponentShape {
     canvas.drawCircle(
       center,
       radiusTween.evaluate(activationAnimation),
-      Paint()..color = sliderTheme.overlayColor!,
+      Paint()..color = sliderTheme.overlayColor,
     );
   }
 }
@@ -281,7 +281,7 @@ class RectangularSliderValueIndicatorShape extends SliderComponentShape {
       labelPainter: labelPainter,
       textScaleFactor: textScaleFactor,
       sizeWithOverflow: sizeWithOverflow,
-      backgroundPaintColor: sliderTheme.valueIndicatorColor!,
+      backgroundPaintColor: sliderTheme.valueIndicatorColor,
       strokePaintColor: sliderTheme.valueIndicatorStrokeColor,
     );
   }
@@ -325,10 +325,10 @@ class RectangularRangeSliderValueIndicatorShape extends RangeSliderValueIndicato
   }) {
     return _pathPainter.getHorizontalShift(
       parentBox: parentBox!,
-      center: center!,
+      center: center,
       labelPainter: labelPainter!,
       textScaleFactor: textScaleFactor!,
-      sizeWithOverflow: sizeWithOverflow!,
+      sizeWithOverflow: sizeWithOverflow,
       scale: activationAnimation!.value,
     );
   }
@@ -359,8 +359,8 @@ class RectangularRangeSliderValueIndicatorShape extends RangeSliderValueIndicato
       scale: scale,
       labelPainter: labelPainter!,
       textScaleFactor: textScaleFactor!,
-      sizeWithOverflow: sizeWithOverflow!,
-      backgroundPaintColor: sliderTheme!.valueIndicatorColor!,
+      sizeWithOverflow: sizeWithOverflow,
+      backgroundPaintColor: sliderTheme!.valueIndicatorColor,
       strokePaintColor: isOnTop!
           ? sliderTheme.overlappingShapeStrokeColor
           : sliderTheme.valueIndicatorStrokeColor,
@@ -548,7 +548,7 @@ class PaddleSliderValueIndicatorShape extends SliderComponentShape {
     _pathPainter.paint(
       context.canvas,
       center,
-      Paint()..color = enableColor.evaluate(enableAnimation)!,
+      Paint()..color = enableColor.evaluate(enableAnimation),
       activationAnimation.value,
       labelPainter,
       textScaleFactor,
@@ -596,11 +596,11 @@ class PaddleRangeSliderValueIndicatorShape extends RangeSliderValueIndicatorShap
     Size? sizeWithOverflow,
   }) {
     return _pathPainter.getHorizontalShift(
-      center: center!,
+      center: center,
       labelPainter: labelPainter!,
       scale: activationAnimation!.value,
       textScaleFactor: textScaleFactor!,
-      sizeWithOverflow: sizeWithOverflow!,
+      sizeWithOverflow: sizeWithOverflow,
     );
   }
 
@@ -630,11 +630,11 @@ class PaddleRangeSliderValueIndicatorShape extends RangeSliderValueIndicatorShap
     _pathPainter.paint(
       context.canvas,
       center,
-      Paint()..color = enableColor.evaluate(enableAnimation)!,
+      Paint()..color = enableColor.evaluate(enableAnimation),
       activationAnimation.value,
       labelPainter,
       textScaleFactor!,
-      sizeWithOverflow!,
+      sizeWithOverflow,
       isOnTop ? sliderTheme.overlappingShapeStrokeColor : sliderTheme.valueIndicatorStrokeColor,
     );
   }
@@ -868,8 +868,8 @@ class _PaddleSliderValueIndicatorPathPainter {
     assert(
       !_debuggingLabelLocation ||
           () {
-            final Offset leftCenter = _topLobeCenter - Offset(leftWidthNeeded, 0.0) + neckStretch;
-            final Offset rightCenter = _topLobeCenter + Offset(rightWidthNeeded, 0.0) + neckStretch;
+            const Offset leftCenter = _topLobeCenter - Offset(leftWidthNeeded, 0.0) + neckStretch;
+            const Offset rightCenter = _topLobeCenter + Offset(rightWidthNeeded, 0.0) + neckStretch;
             final valueRect = Rect.fromLTRB(
               leftCenter.dx - _topLobeRadius,
               leftCenter.dy - _topLobeRadius,

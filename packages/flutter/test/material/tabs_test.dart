@@ -7322,7 +7322,7 @@ void main() {
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 360),
                 child: ColoredBox(
-                  color: Colors.grey[200]!,
+                  color: Colors.grey[200],
                   child: const TabBar.secondary(
                     tabAlignment: TabAlignment.start,
                     isScrollable: true,
