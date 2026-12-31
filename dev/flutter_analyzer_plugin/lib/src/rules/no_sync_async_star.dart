@@ -102,7 +102,7 @@ class _Visitor extends SimpleAstVisitor<void> {
 
     for (
       var token = firstToken;
-      token != null && token.offset <= body.beginToken.offset;
+      token.offset <= body.beginToken.offset;
       token = token.next
     ) {
       if (hasMatch(token)) {
